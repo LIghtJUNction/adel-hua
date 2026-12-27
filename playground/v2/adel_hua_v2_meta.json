@@ -1,0 +1,15 @@
+{
+  "model": "Adel-Hua v2 (ADH2) \u2014 512x512 1-Step Open-World T2I & Image Editor",
+  "unet_mib": 147.49,
+  "clip_mib": 152.0,
+  "vae_mib": 4.72,
+  "total_mib": 304.21,
+  "fp16_teacher_mib": 1342.1,
+  "compression_ratio_vs_fp16": 4.41,
+  "compression_ratio_vs_fp32": 8.82,
+  "clip_cosine_sim": 0.98329,
+  "step0_zeroshot_psnr_db": 14.86,
+  "distilled_psnr_vs_fp16_db": 17.83,
+  "distilled_latent_cos": 0.9037,
+  "gpu_ms_per_512_image": 42.8
+}

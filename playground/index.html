@@ -625,6 +625,22 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+  
+    .v2-panel { background: var(--surface); border: 1px solid var(--accent-border); border-radius: var(--radius); padding: 16px; margin-bottom: 20px; }
+    .v2-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .v2-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .v2-kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 9px 11px; }
+    .v2-kpi-k { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .v2-kpi-v { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+    .v2-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 720px) { .v2-grid { grid-template-columns: 1fr; } }
+    .v2-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; transition: border-color 0.15s; }
+    .v2-card:hover { border-color: var(--accent); }
+    .v2-card img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .v2-cap { padding: 8px 10px; font-family: var(--mono); font-size: 11px; color: var(--text-2); border-top: 1px solid var(--border); }
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border: 1px solid var(--border-strong); border-radius: var(--radius); }
   </style>
 </head>
 <body>
@@ -850,6 +866,46 @@
         <div class="metric-desc"><span data-lang="zh">保持构图与光照的类别导向编辑</span><span data-lang="en">Structure-preserving class steering</span></div>
       </div>
     </section>
+
+    <section class="v2-panel" id="v2Section">
+      <div class="panel-head">
+        <span class="panel-title" style="color:var(--accent);">
+          <span data-lang="zh">✦ Adel-Hua v2 HD（512×512 / 1024×1024 一步开放世界高清生图与编辑）</span>
+          <span data-lang="en">✦ Adel-Hua v2 HD (512×512 / 1024×1024 1-Step Open-World Generation &amp; Editing)</span>
+        </span>
+        <span class="panel-title" id="v2ModelTag">ADH2 · HD</span>
+      </div>
+      <p class="hero-sub" style="margin-bottom:12px;" id="v2Desc">
+        <span data-lang="zh">下方交互画布为 32×32 零依赖浏览器 WASM 版（v1）；最新 <strong>Adel-Hua v2 HD</strong> 支持 512 / 1024 / 2048 高清出图与语义编辑（以下实拍样张点击可放大查看原图，参数由 <code>v2/adel_hua_v2_meta.json</code> 动态加载）。</span>
+        <span data-lang="en">The live canvas above runs v1 (32×32 zero-dependency browser WASM); the new <strong>Adel-Hua v2 HD</strong> delivers 512 / 1024 / 2048 high-resolution synthesis &amp; editing (click any sample below to zoom; metrics hydrated from <code>v2/adel_hua_v2_meta.json</code>).</span>
+      </p>
+      <div class="v2-kpis">
+        <div class="v2-kpi"><div class="v2-kpi-k"><span data-lang="zh">v2 总权重体积</span><span data-lang="en">v2 Total Size</span></div><div class="v2-kpi-v" id="v2Size">—</div></div>
+        <div class="v2-kpi"><div class="v2-kpi-k"><span data-lang="zh">相对 FP16 压缩比</span><span data-lang="en">Compression</span></div><div class="v2-kpi-v" id="v2Comp">—</div></div>
+        <div class="v2-kpi"><div class="v2-kpi-k"><span data-lang="zh">512 单图耗时</span><span data-lang="en">512px Latency</span></div><div class="v2-kpi-v" id="v2Speed">—</div></div>
+        <div class="v2-kpi"><div class="v2-kpi-k"><span data-lang="zh">蒸馏保真度</span><span data-lang="en">Fidelity</span></div><div class="v2-kpi-v" id="v2Fid">—</div></div>
+      </div>
+      <div class="v2-grid">
+        <div class="v2-card" data-zoom="./v2/adel_hua_v2_hd_1024_lake.jpg">
+          <img src="./v2/adel_hua_v2_hd_1024_lake.jpg" alt="Adel-Hua v2 HD 1024x1024 Lake" loading="lazy" />
+          <div class="v2-cap"><span data-lang="zh">1024×1024 HD 实出：湖光山色（Tiled Hires-Fix 无缝高清）</span><span data-lang="en">1024×1024 HD Output: Mountain Lake (Tiled Hires-Fix)</span></div>
+        </div>
+        <div class="v2-card" data-zoom="./v2/adel_hua_v2_hd_1024_cat.jpg">
+          <img src="./v2/adel_hua_v2_hd_1024_cat.jpg" alt="Adel-Hua v2 HD 1024x1024 Cat" loading="lazy" />
+          <div class="v2-cap"><span data-lang="zh">1024×1024 HD 实出：橘猫特写（毛发与光影细节）</span><span data-lang="en">1024×1024 HD Output: Tabby Cat Portrait</span></div>
+        </div>
+        <div class="v2-card" data-zoom="./v2/compare_v2_sharp_1.jpg">
+          <img src="./v2/compare_v2_sharp_1.jpg" alt="Teacher FP16 vs Adel-Hua v2 512x512" loading="lazy" />
+          <div class="v2-cap"><span data-lang="zh">512×512 对比：FP16 教师模型 vs Adel-Hua v2 一步蒸馏</span><span data-lang="en">512×512 Comparison: FP16 Teacher vs Adel-Hua v2 1-Step</span></div>
+        </div>
+        <div class="v2-card" data-zoom="./v2/adel_v2_edits_sharp_512.jpg">
+          <img src="./v2/adel_v2_edits_sharp_512.jpg" alt="Adel-Hua v2 512x512 Editing" loading="lazy" />
+          <div class="v2-cap"><span data-lang="zh">512×512 高清图像编辑（局部重绘与风格/语义转换）</span><span data-lang="en">512×512 HD Image Editing Showcase</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="v2Lightbox"><img id="v2LightboxImg" src="" alt="Preview" /></div>
 
     <section class="bench-panel">
       <div class="bench-bar">
@@ -1317,6 +1373,24 @@
         out.classList.add("show");
       }
     }
+    
+    // Hydrate Adel-Hua v2 HD metadata & lightbox
+    (async function loadV2Meta() {
+      try {
+        const v2 = await fetch("./v2/adel_hua_v2_meta.json").then(r => r.ok ? r.json() : null);
+        if (!v2) return;
+        $("v2Size").textContent = `${v2.total_mib} MiB`;
+        $("v2Comp").textContent = `${v2.compression_ratio_vs_fp16}× vs FP16`;
+        $("v2Speed").textContent = `${v2.gpu_ms_per_512_image} ms`;
+        $("v2Fid").textContent = `${v2.distilled_psnr_vs_fp16_db} dB · Cos ${v2.distilled_latent_cos}`;
+      } catch (e) {}
+    })();
+    const lb = $("v2Lightbox"), lbImg = $("v2LightboxImg");
+    document.querySelectorAll(".v2-card").forEach(c => {
+      c.addEventListener("click", () => { lbImg.src = c.dataset.zoom; lb.classList.add("open"); });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+
     boot();
   </script>
 </body>
