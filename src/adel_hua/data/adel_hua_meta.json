@@ -1,0 +1,58 @@
+{
+  "model": "Adel-Hua v1 (ADH1)",
+  "architecture": "1.58-bit Wavelet-Isometric U-Flow (Haar 16x16<->8x8<->4x4 + SO(4) + Axial/Global Mix + 2-RF Reflow)",
+  "dataset": "CIFAR-10 (50,000 train / 10,000 held-out test, 32x32 RGB, 10 classes)",
+  "bytes": 481780,
+  "kib": 470.49,
+  "n_tern": 1548288,
+  "n_fp16": 86028,
+  "total_params": 1634316,
+  "zero_frac": 0.39,
+  "golden_input": "sin(i*0.137 + 0.25) for i=0..3071, t=0.5, cls=1 (automobile)",
+  "golden_vel_first8": [
+    -0.688209,
+    -0.65838,
+    -0.674738,
+    -0.589089,
+    -0.380313,
+    -0.30434,
+    -0.226298,
+    -0.172272
+  ],
+  "golden_vel_checksum": 42.190762,
+  "metrics_5k": {
+    "euler_1nfe": {
+      "cFID": 7.018,
+      "cIS": 4.774,
+      "cls_acc": 68.3
+    },
+    "euler_2nfe": {
+      "cFID": 3.48,
+      "cIS": 5.589,
+      "cls_acc": 76.74
+    },
+    "euler_4nfe": {
+      "cFID": 2.71,
+      "cIS": 5.633,
+      "cls_acc": 77.06
+    },
+    "heun_4step_7nfe": {
+      "cFID": 2.347,
+      "cIS": 5.614,
+      "cls_acc": 76.46
+    },
+    "euler_8nfe": {
+      "cFID": 2.471,
+      "cIS": 5.586,
+      "cls_acc": 75.92
+    }
+  },
+  "editing_metrics": {
+    "inpaint_16x16_psnr": 17.18,
+    "inpaint_16x16_ssim": 0.7953,
+    "inversion_recon_psnr": 54.58,
+    "inversion_recon_ssim": 0.9999,
+    "semantic_edit_ssim": 0.9718,
+    "semantic_edit_target_hit_pct": 22.5
+  }
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "unet_ddpm_isosize",
+    "mode": "ddpm",
+    "params": 212051,
+    "fp32_kib": 828.32,
+    "cpu_ms_per_nfe": 3.27,
+    "metrics_4step_cfg2": {
+      "cFID": 15.406,
+      "cIS": 2.571,
+      "cls_acc": 20.76
+    },
+    "metrics_std_cfg2": {
+      "cFID": 7.488,
+      "cIS": 3.291,
+      "cls_acc": 34.26
+    }
+  },
+  {
+    "name": "dit_flow_isosize",
+    "mode": "flow",
+    "params": 145056,
+    "fp32_kib": 566.62,
+    "cpu_ms_per_nfe": 3.55,
+    "metrics_4step_cfg2": {
+      "cFID": 17.262,
+      "cIS": 1.954,
+      "cls_acc": 24.04
+    },
+    "metrics_std_cfg2": {
+      "cFID": 18.317,
+      "cIS": 1.93,
+      "cls_acc": 24.16
+    }
+  },
+  {
+    "name": "unet_ddpm_isoparam",
+    "mode": "ddpm",
+    "params": 2501331,
+    "fp32_kib": 9770.82,
+    "cpu_ms_per_nfe": 18.29,
+    "metrics_4step_cfg2": {
+      "cFID": 3.333,
+      "cIS": 4.996,
+      "cls_acc": 69.3
+    },
+    "metrics_std_cfg2": {
+      "cFID": 0.83,
+      "cIS": 6.535,
+      "cls_acc": 85.42
+    }
+  },
+  {
+    "name": "dit_flow_isoparam",
+    "mode": "flow",
+    "params": 1973856,
+    "fp32_kib": 7710.38,
+    "cpu_ms_per_nfe": 15.68,
+    "metrics_4step_cfg2": {
+      "cFID": 7.636,
+      "cIS": 4.411,
+      "cls_acc": 67.72
+    },
+    "metrics_std_cfg2": {
+      "cFID": 1.64,
+      "cIS": 6.259,
+      "cls_acc": 83.94
+    }
+  }
+]
